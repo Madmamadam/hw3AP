@@ -1,11 +1,14 @@
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import view.MainMenu;
 
 import javax.swing.*;
 import javax.swing.border.TitledBorder;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.Random;
+
+
 
 public class MessyTetris extends JFrame {
     private static final Logger logger = LogManager.getLogger(MessyTetris.class);
@@ -397,5 +400,6 @@ public class MessyTetris extends JFrame {
 
     public static void main(String[] args) {
         new MessyTetris();
+
     }
 }

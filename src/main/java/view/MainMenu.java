@@ -1,9 +1,12 @@
 package view;
+import control.Menu_controller;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
+import static control.Menu_controller.setting_button_clicked;
 
 public class MainMenu extends JFrame {
     public MainMenu() {
@@ -17,17 +20,31 @@ public class MainMenu extends JFrame {
 
         JButton newGameButton = new JButton("New Game");
         // No action listener - you can add your own later
+        newGameButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                Menu_controller.newGameButton_button_clicked();
+            }
+        });
+
 
         JButton settingsButton = new JButton("Settings");
         // No action listener - you can add your own later, e.g., to call openSettings()
+        settingsButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                Menu_controller.setting_button_clicked();
+            }
+        });
 
         mainPanel.add(newGameButton);
         mainPanel.add(settingsButton);
 
         add(mainPanel);
+        //now main panel is the mainmenu JFrame
     }
 
-    private void openSettings() {
+    public void openSettings() {
         JDialog settingsDialog = new JDialog(this, "Settings", true);
         settingsDialog.setSize(400, 200);
         settingsDialog.setLocationRelativeTo(this);
