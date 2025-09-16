@@ -1,3 +1,6 @@
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import javax.swing.*;
 import javax.swing.border.TitledBorder;
 import java.awt.*;
@@ -5,6 +8,9 @@ import java.awt.event.*;
 import java.util.Random;
 
 public class MessyTetris extends JFrame {
+    private static final Logger logger = LogManager.getLogger(MessyTetris.class);
+
+
     boolean[][] boardCells = new boolean[20][10];
     int[][] LShapeX = { {1, 0, 0, 0}, {0, 1, 2, 2}, {1, 1, 1, 0}, {0, 0, 1, 2} };
     int[][] LShapeY = { {2, 2, 1, 0}, {1, 1, 1, 0}, {2, 1, 0, 0}, {1, 0, 0, 0} };
@@ -38,6 +44,16 @@ public class MessyTetris extends JFrame {
     JPanel sidePanel;
 
     public MessyTetris() {
+        Thread.setDefaultUncaughtExceptionHandler((thread, throwable) -> {
+            int[] xs = getXCoordinates();
+            int[] ys = getYCoordinates();
+            for (int i = 0; i < 4; i++) {
+                int x = shapePosition[0] + xs[i];
+                int y = shapePosition[1] + ys[i];
+                logger.error("x:" + x +" y:"+ y);
+            }
+        });
+
         setSize(430, 450);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(null);
@@ -106,7 +122,7 @@ public class MessyTetris extends JFrame {
             }
         });
 
-        timer = new Timer(300, e -> {
+        timer = new Timer(500, e -> {
             dropShape();
             gamePanel.repaint();
             labelScoreUpdateLocal.setText(String.valueOf(panelScore));
@@ -232,7 +248,8 @@ public class MessyTetris extends JFrame {
         for (int i = 0; i < 4; i++) {
             int x = shapePosition[0] + xs[i];
             int y = shapePosition[1] + ys[i];
-            if (x < 0 || x >= 10 || (y <  20 && boardCells[y][x])) {
+            if (x < 0 || x >= 10 || (y <  20 && boardCells[y][x]) || y > 20-1 ) {
+                logger.info("cant rotate " + x + " " + y);
                 angle = oldAngle;
                 break;
             }
