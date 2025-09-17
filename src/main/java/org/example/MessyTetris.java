@@ -1,6 +1,7 @@
+package org.example;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import view.MainMenu;
 
 import javax.swing.*;
 import javax.swing.border.TitledBorder;
@@ -203,8 +204,11 @@ public class MessyTetris extends JFrame {
                 timer.stop();
             }
         }
-    }
 
+
+
+
+    }
     void moveRight() {
         int maxX = getMax(getXCoordinates());
         int right = shapePosition[0] + maxX;
@@ -242,6 +246,7 @@ public class MessyTetris extends JFrame {
             shapePosition[0]--;
         }
     }
+
 
     void rotate() {
         int oldAngle = angle;

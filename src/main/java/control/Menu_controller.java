@@ -2,13 +2,15 @@ package control;
 
 
 import model.SwitchButton;
+import org.example.MessyTetris;
 
 public class Menu_controller {
     static public void setting_button_clicked(){
         Game_main.mainmenu.openSettings();
     }
     static public void newGameButton_button_clicked(){
-//        MessyTetris
+        MessyTetris messyTetris = new MessyTetris();
+
     }
 
     public static void switchleftButton_clicked() {
