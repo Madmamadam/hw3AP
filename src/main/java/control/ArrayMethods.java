@@ -1,7 +1,7 @@
 package control;
 
 public class ArrayMethods {
-    int getMax(int[] arr) {
+    static int getMax(int[] arr) {
         int max = arr[0];
         for (int i = 1; i < arr.length; i++) {
             if (arr[i] > max)
@@ -10,7 +10,7 @@ public class ArrayMethods {
         return max;
     }
 
-    int getMin(int[] arr) {
+    static int getMin(int[] arr) {
         int min = arr[0];
         for (int i = 1; i < arr.length; i++) {
             if (arr[i] < min)

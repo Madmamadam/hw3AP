@@ -1,5 +1,6 @@
-package org.example;
+package view;
 
+import control.MainObject_controller;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -12,8 +13,8 @@ import java.util.Random;
 
 
 public class MessyTetris extends JFrame {
+    MainObject_controller mainObject_Controller = new MainObject_controller(this);
     public static final Logger logger = LogManager.getLogger(MessyTetris.class);
-
 
     public boolean[][] boardCells = new boolean[20][10];
     int[][] LShapeX = { {1, 0, 0, 0}, {0, 1, 2, 2}, {1, 1, 1, 0}, {0, 0, 1, 2} };
@@ -35,14 +36,14 @@ public class MessyTetris extends JFrame {
     String shape;
     public int angle;
     boolean shapeReachedBottom = false;
-    boolean newShapeGenerated = false;
+    public boolean newShapeGenerated = false;
     boolean paused = false;
     boolean started = false;
     JLabel labelScore;
     JButton startButton;
     JButton pauseButton;
     int panelScore = 0;
-    Timer timer;
+    public Timer timer;
     KeyListener listener;
     GamePanel gamePanel;
     JPanel sidePanel;
@@ -63,7 +64,7 @@ public class MessyTetris extends JFrame {
         setLayout(null);
         setResizable(false);
 
-        listener = new CustomKeyListener();
+        listener = new KeyBoardListener();
         gamePanel = new GamePanel();
         gamePanel.setBounds(10, 10, 210, 400);
         gamePanel.setVisible(true);
@@ -127,7 +128,7 @@ public class MessyTetris extends JFrame {
         });
 
         timer = new Timer(500, e -> {
-            dropShape();
+            mainObject_Controller.dropShape();
             gamePanel.repaint();
             labelScoreUpdateLocal.setText(String.valueOf(panelScore));
         });
@@ -158,7 +159,7 @@ public class MessyTetris extends JFrame {
         panelScore = 0;
         timer.stop();
     }
-    void generateNewShape() {
+    public void generateNewShape() {
         shapeReachedBottom = false;
         shapePosition[0] = 4;
         shapePosition[1] = 0;
@@ -168,7 +169,7 @@ public class MessyTetris extends JFrame {
         newShapeGenerated = true;
     }
 
-    boolean gameOver() {
+    public boolean gameOver() {
         for (int j = 0; j < 10; j++) {
             if (boardCells[0][j])
                 return true;
@@ -176,46 +177,13 @@ public class MessyTetris extends JFrame {
         return false;
     }
 
-    void dropShape() {
-        int maxY = getMax(getYCoordinates());
-        int bottom = shapePosition[1] + maxY;
-        boolean collision = false;
-        int[] xs = getXCoordinates();
-        int[] ys = getYCoordinates();
-        for (int i = 0; i < 4; i++) {
-            int x = shapePosition[0] + xs[i];
-            int y = shapePosition[1] + ys[i];
-            if (y + 1 <  20 && boardCells[y + 1][x]) {
-                collision = true;
-                break;
-            }
-        }
-        if (bottom <  20 - 1 && !collision) {
-            shapePosition[1]++;
-        } else {
-            for (int i = 0; i < 4; i++) {
-                boardCells[shapePosition[1] + ys[i]][shapePosition[0] + xs[i]] = true;
-            }
-            clearFullLines();
-            newShapeGenerated = false;
-            if (!gameOver()) {
-                generateNewShape();
-            } else {
-                timer.stop();
-            }
-        }
-
-
-
-
-    }
 
 
 
 
 
 
-    void clearFullLines() {
+    public void clearFullLines() {
         int linesCleared = 0;
         for (int i =  20 - 1; i >= 0; i--) {
             boolean full = true;
@@ -250,7 +218,7 @@ public class MessyTetris extends JFrame {
         }
     }
 
-    int[] getXCoordinates() {
+    public int[] getXCoordinates() {
         return switch (shape) {
             case "L" -> LShapeX[angle];
             case "S" -> SShapeX[angle];
@@ -263,7 +231,7 @@ public class MessyTetris extends JFrame {
         };
     }
 
-    int[] getYCoordinates() {
+    public int[] getYCoordinates() {
         return switch (shape) {
             case "L" -> LShapeY[angle];
             case "S" -> SShapeY[angle];
@@ -317,26 +285,9 @@ public class MessyTetris extends JFrame {
         }
     }
 
-    private class CustomKeyListener implements KeyListener {
-        @Override
-        public void keyTyped(KeyEvent e) {
-        }
-        @Override
-        public void keyPressed(KeyEvent e) {
-            if (e.getKeyCode() == KeyEvent.VK_UP) {
-                rotate();
-            } else if (e.getKeyCode() == KeyEvent.VK_DOWN) {
-                dropShape();
-            } else if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
-                moveRight();
-            } else if (e.getKeyCode() == KeyEvent.VK_LEFT) {
-                moveLeft();
-            }
-            repaint();
-        }
-        @Override
-        public void keyReleased(KeyEvent e) { }
-    }
+
+    //this is not about model
+
 
     public static void main(String[] args) {
         new MessyTetris();

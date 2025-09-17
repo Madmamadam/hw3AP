@@ -12,6 +12,9 @@ public class Configs {
     ArrayList<Pairss> gameDimensionPairs;
     Map<String, Integer> speed ;
 
+
+
+
     void runHardCode(){
         allow_rotation =false;
         resolutionIndex=0;

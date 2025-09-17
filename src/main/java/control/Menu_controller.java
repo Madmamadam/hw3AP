@@ -2,7 +2,8 @@ package control;
 
 
 import model.SwitchButton;
-import org.example.MessyTetris;
+import view.KeyBoardListener;
+import view.MessyTetris;
 
 public class Menu_controller {
     static public void setting_button_clicked(){
@@ -10,6 +11,7 @@ public class Menu_controller {
     }
     static public void newGameButton_button_clicked(){
         MessyTetris messyTetris = new MessyTetris();
+//        listener = new KeyBoardListener();
 
     }
 
