@@ -106,4 +106,8 @@ public class MainObject_controller {
 
     }
 
+    public void repaint(){
+        messyTetris.repaint();
+    }
+
 }

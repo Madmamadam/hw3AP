@@ -44,7 +44,6 @@ public class MessyTetris extends JFrame {
     JButton pauseButton;
     int panelScore = 0;
     public Timer timer;
-    KeyListener listener;
     GamePanel gamePanel;
     JPanel sidePanel;
 
@@ -64,7 +63,6 @@ public class MessyTetris extends JFrame {
         setLayout(null);
         setResizable(false);
 
-        listener = new KeyBoardListener();
         gamePanel = new GamePanel();
         gamePanel.setBounds(10, 10, 210, 400);
         gamePanel.setVisible(true);
@@ -127,13 +125,12 @@ public class MessyTetris extends JFrame {
             }
         });
 
-        timer = new Timer(500, e -> {
+        timer = new Timer(200, e -> {
             mainObject_Controller.dropShape();
             gamePanel.repaint();
             labelScoreUpdateLocal.setText(String.valueOf(panelScore));
         });
         gamePanel.setFocusable(true);
-        gamePanel.addKeyListener(listener);
         setVisible(true);
     }
 
