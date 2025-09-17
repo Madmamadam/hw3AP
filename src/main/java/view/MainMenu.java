@@ -1,5 +1,6 @@
 package view;
 import control.Menu_controller;
+import model.SwitchButton;
 
 import javax.swing.*;
 import java.awt.*;
@@ -19,7 +20,6 @@ public class MainMenu extends JFrame {
         mainPanel.setLayout(new GridLayout(2, 1));
 
         JButton newGameButton = new JButton("New Game");
-        // No action listener - you can add your own later
         newGameButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -29,7 +29,6 @@ public class MainMenu extends JFrame {
 
 
         JButton settingsButton = new JButton("Settings");
-        // No action listener - you can add your own later, e.g., to call openSettings()
         settingsButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -54,6 +53,10 @@ public class MainMenu extends JFrame {
 
         // First switch: e.g., Theme (Light/Dark)
         JPanel themeSwitch = createSwitchPanel("Theme", new String[]{"Light", "Dark"});
+        
+        SwitchButton switchbutton = new SwitchButton();
+        switchbutton.getPanel();
+
         settingsPanel.add(themeSwitch);
 
         // Second switch: e.g., Difficulty (Easy/Medium/Hard)
@@ -77,28 +80,13 @@ public class MainMenu extends JFrame {
     private JPanel createSwitchPanel(String labelText, String[] options) {
         JPanel switchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
+        JPanel switchbutton = new JPanel(new FlowLayout(FlowLayout.LEFT));
         JLabel label = new JLabel(labelText);
         JButton leftButton = new JButton("<");
         JLabel valueLabel = new JLabel(options[0]);
         JButton rightButton = new JButton(">");
 
         final int[] index = {0}; // To track current option index
-
-        leftButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                index[0] = (index[0] - 1 + options.length) % options.length;
-                valueLabel.setText(options[index[0]]);
-            }
-        });
-
-        rightButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                index[0] = (index[0] + 1) % options.length;
-                valueLabel.setText(options[index[0]]);
-            }
-        });
 
         switchPanel.add(label);
         switchPanel.add(leftButton);

@@ -252,7 +252,7 @@ public class MessyTetris extends JFrame {
             int x = shapePosition[0] + xs[i];
             int y = shapePosition[1] + ys[i];
             if (x < 0 || x >= 10 || (y <  20 && boardCells[y][x]) || y > 20-1 ) {
-                logger.info("cant rotate " + x + " " + y);
+                logger.info("cant rotate {} {}", x, y);
                 angle = oldAngle;
                 break;
             }
