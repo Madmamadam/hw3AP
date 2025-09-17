@@ -12,10 +12,10 @@ import java.util.Random;
 
 
 public class MessyTetris extends JFrame {
-    private static final Logger logger = LogManager.getLogger(MessyTetris.class);
+    public static final Logger logger = LogManager.getLogger(MessyTetris.class);
 
 
-    boolean[][] boardCells = new boolean[20][10];
+    public boolean[][] boardCells = new boolean[20][10];
     int[][] LShapeX = { {1, 0, 0, 0}, {0, 1, 2, 2}, {1, 1, 1, 0}, {0, 0, 1, 2} };
     int[][] LShapeY = { {2, 2, 1, 0}, {1, 1, 1, 0}, {2, 1, 0, 0}, {1, 0, 0, 0} };
     int[][] SShapeX = { {0, 1, 1, 2}, {1, 1, 0, 0}, {0, 1, 1, 2}, {1, 1, 0, 0} };
@@ -31,9 +31,9 @@ public class MessyTetris extends JFrame {
     int[][] IShapeX = { {0, 0, 0, 0}, {0, 1, 2, 3}, {0, 0, 0, 0}, {0, 1, 2, 3} };
     int[][] IShapeY = { {3, 2, 1, 0}, {0, 0, 0, 0}, {3, 2, 1, 0}, {0, 0, 0, 0} };
 
-    int[] shapePosition = {4, 0};
+    public int[] shapePosition = {4, 0};
     String shape;
-    int angle;
+    public int angle;
     boolean shapeReachedBottom = false;
     boolean newShapeGenerated = false;
     boolean paused = false;
@@ -209,60 +209,11 @@ public class MessyTetris extends JFrame {
 
 
     }
-    void moveRight() {
-        int maxX = getMax(getXCoordinates());
-        int right = shapePosition[0] + maxX;
-        boolean collision = false;
-        int[] xs = getXCoordinates();
-        int[] ys = getYCoordinates();
-        for (int i = 0; i < 4; i++) {
-            int x = shapePosition[0] + xs[i];
-            int y = shapePosition[1] + ys[i];
-            if (x + 1 < 10 && boardCells[y][x + 1]) {
-                collision = true;
-                break;
-            }
-        }
-        if (!collision && right < 10 - 1) {
-            shapePosition[0]++;
-        }
-    }
-
-    void moveLeft() {
-        int minX = getMin(getXCoordinates());
-        int left = shapePosition[0] + minX;
-        boolean collision = false;
-        int[] xs = getXCoordinates();
-        int[] ys = getYCoordinates();
-        for (int i = 0; i < 4; i++) {
-            int x = shapePosition[0] + xs[i];
-            int y = shapePosition[1] + ys[i];
-            if (x - 1 >= 0 && boardCells[y][x - 1]) {
-                collision = true;
-                break;
-            }
-        }
-        if (!collision && left > 0) {
-            shapePosition[0]--;
-        }
-    }
 
 
-    void rotate() {
-        int oldAngle = angle;
-        angle = (angle == 0 ? 3 : angle - 1);
-        int[] xs = getXCoordinates();
-        int[] ys = getYCoordinates();
-        for (int i = 0; i < 4; i++) {
-            int x = shapePosition[0] + xs[i];
-            int y = shapePosition[1] + ys[i];
-            if (x < 0 || x >= 10 || (y <  20 && boardCells[y][x]) || y > 20-1 ) {
-                logger.info("cant rotate {} {}", x, y);
-                angle = oldAngle;
-                break;
-            }
-        }
-    }
+
+
+
 
     void clearFullLines() {
         int linesCleared = 0;
@@ -325,23 +276,7 @@ public class MessyTetris extends JFrame {
         };
     }
 
-    int getMax(int[] arr) {
-        int max = arr[0];
-        for (int i = 1; i < arr.length; i++) {
-            if (arr[i] > max)
-                max = arr[i];
-        }
-        return max;
-    }
 
-    int getMin(int[] arr) {
-        int min = arr[0];
-        for (int i = 1; i < arr.length; i++) {
-            if (arr[i] < min)
-                min = arr[i];
-        }
-        return min;
-    }
 
     class GamePanel extends JPanel {
         public void paintComponent(Graphics g) {
