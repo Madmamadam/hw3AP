@@ -1,6 +1,7 @@
 package view;
 
 import control.MainObject_controller;
+import model.Sshape;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -125,9 +126,8 @@ public class MessyTetris extends JFrame {
             }
         });
 
-        timer = new Timer(200, e -> {
+        timer = new Timer(500, e -> {
             mainObject_Controller.dropShape();
-            gamePanel.repaint();
             labelScoreUpdateLocal.setText(String.valueOf(panelScore));
         });
         gamePanel.setFocusable(true);
@@ -216,6 +216,9 @@ public class MessyTetris extends JFrame {
     }
 
     public int[] getXCoordinates() {
+//        for (Sshape shape:shapes)
+
+
         return switch (shape) {
             case "L" -> LShapeX[angle];
             case "S" -> SShapeX[angle];
@@ -280,14 +283,5 @@ public class MessyTetris extends JFrame {
                 g.drawString("GAME OVER", 30, 200);
             }
         }
-    }
-
-
-    //this is not about model
-
-
-    public static void main(String[] args) {
-        new MessyTetris();
-
     }
 }

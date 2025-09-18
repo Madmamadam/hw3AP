@@ -5,6 +5,7 @@ import model.SwitchButton;
 import view.GlobalKeyboardActivator;
 import view.MessyTetris;
 
+import static control.Game_main.mainmenu;
 import static control.Game_main.tetris_connectedToKeyboard;
 
 public class Menu_controller {
@@ -12,6 +13,7 @@ public class Menu_controller {
         Game_main.mainmenu.openSettings();
     }
     static public void newGameButton_button_clicked(){
+        mainmenu.setVisible(false);
         MessyTetris messyTetris = new MessyTetris();
         GlobalKeyboardActivator.activate();
         tetris_connectedToKeyboard=messyTetris;

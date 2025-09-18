@@ -8,7 +8,6 @@ import view.MessyTetris;
 import static control.ArrayMethods.getMax;
 import static control.ArrayMethods.getMin;
 import static view.MessyTetris.logger;
-import static view.MessyTetris.main;
 
 public class MainObject_controller {
     MessyTetris messyTetris;
@@ -32,6 +31,7 @@ public class MainObject_controller {
         if (!collision && right < 10 - 1) {
             messyTetris.shapePosition[0]++;
         }
+        messyTetris.repaint();
     }
 
     public void moveLeft() {
@@ -51,6 +51,7 @@ public class MainObject_controller {
         if (!collision && left > 0) {
             messyTetris.shapePosition[0]--;
         }
+        messyTetris.repaint();
     }
 
     public void rotate() {
@@ -70,6 +71,7 @@ public class MainObject_controller {
                 break;
             }
         }
+        messyTetris.repaint();
     }
 
     public void dropShape() {
@@ -100,10 +102,7 @@ public class MainObject_controller {
                 messyTetris.timer.stop();
             }
         }
-
-
-
-
+        messyTetris.repaint();
     }
 
     public void repaint(){

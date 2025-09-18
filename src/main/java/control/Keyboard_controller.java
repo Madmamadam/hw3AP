@@ -4,10 +4,6 @@ import static control.Game_main.tetris_connectedToKeyboard;
 import static view.MessyTetris.logger;
 
 public class Keyboard_controller {
-//    MainObject_controller mainObject_controller;
-//    Keyboard_controller(MessyTetris connected_messy_tetris) {
-//        this.mainObject_controller = new MainObject_controller(connected_messy_tetris);
-//    }
 
     public static void Vk_UPClicked() {
         //manage what happen
