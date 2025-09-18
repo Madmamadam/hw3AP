@@ -1,6 +1,7 @@
 package view;
 
 import control.MainObject_controller;
+import model.Configs;
 import model.Sshape;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -8,7 +9,7 @@ import org.apache.logging.log4j.Logger;
 import javax.swing.*;
 import javax.swing.border.TitledBorder;
 import java.awt.*;
-import java.awt.event.*;
+import java.util.Objects;
 import java.util.Random;
 
 
@@ -18,23 +19,9 @@ public class MessyTetris extends JFrame {
     public static final Logger logger = LogManager.getLogger(MessyTetris.class);
 
     public boolean[][] boardCells = new boolean[20][10];
-    int[][] LShapeX = { {1, 0, 0, 0}, {0, 1, 2, 2}, {1, 1, 1, 0}, {0, 0, 1, 2} };
-    int[][] LShapeY = { {2, 2, 1, 0}, {1, 1, 1, 0}, {2, 1, 0, 0}, {1, 0, 0, 0} };
-    int[][] SShapeX = { {0, 1, 1, 2}, {1, 1, 0, 0}, {0, 1, 1, 2}, {1, 1, 0, 0} };
-    int[][] SShapeY = { {1, 1, 0, 0}, {2, 1, 1, 0}, {1, 1, 0, 0}, {2, 1, 1, 0} };
-    int[][] ZShapeX = { {2, 1, 1, 0}, {1, 1, 0, 0}, {2, 1, 1, 0}, {1, 1, 0, 0} };
-    int[][] ZShapeY = { {1, 1, 0, 0}, {0, 1, 1, 2}, {1, 1, 0, 0}, {0, 1, 1, 2} };
-    int[][] RevLShapeX = { {0, 1, 1, 1}, {2, 2, 1, 0}, {0, 0, 0, 1}, {2, 1, 0, 0} };
-    int[][] RevLShapeY = { {2, 2, 1, 0}, {1, 0, 0, 0}, {2, 1, 0, 0}, {1, 1, 1, 0} };
-    int[][] TShapeX = { {1, 2, 1, 0}, {0, 0, 0, 1}, {2, 1, 0, 1}, {1, 1, 1, 0} };
-    int[][] TShapeY = { {1, 0, 0, 0}, {2, 1, 0, 1}, {1, 1, 1, 0}, {2, 1, 0, 1} };
-    int[][] SquareShapeX = { {1, 0, 1, 0}, {1, 0, 1, 0}, {1, 0, 1, 0}, {1, 0, 1, 0} };
-    int[][] SquareShapeY = { {1, 1, 0, 0}, {1, 1, 0, 0}, {1, 1, 0, 0}, {1, 1, 0, 0} };
-    int[][] IShapeX = { {0, 0, 0, 0}, {0, 1, 2, 3}, {0, 0, 0, 0}, {0, 1, 2, 3} };
-    int[][] IShapeY = { {3, 2, 1, 0}, {0, 0, 0, 0}, {3, 2, 1, 0}, {0, 0, 0, 0} };
 
     public int[] shapePosition = {4, 0};
-    String shape;
+    String shapeKey;
     public int angle;
     boolean shapeReachedBottom = false;
     public boolean newShapeGenerated = false;
@@ -162,7 +149,7 @@ public class MessyTetris extends JFrame {
         shapePosition[1] = 0;
         angle = new Random().nextInt(4);
         String[] shapes = {"L", "S", "Z", "RL", "T", "SQ", "I"};
-        shape = shapes[new Random().nextInt(shapes.length)];
+        shapeKey = shapes[new Random().nextInt(shapes.length)];
         newShapeGenerated = true;
     }
 
@@ -216,32 +203,26 @@ public class MessyTetris extends JFrame {
     }
 
     public int[] getXCoordinates() {
-//        for (Sshape shape:shapes)
+        Configs config = Configs.getInstance();
+        for (Sshape shape : config.getShapes()){
+            if (Objects.equals(shape.key, shapeKey)) {
+                return shape.CoordinationX[angle];
+            }
+        }
+        logger.error("Shape not found");
 
-
-        return switch (shape) {
-            case "L" -> LShapeX[angle];
-            case "S" -> SShapeX[angle];
-            case "Z" -> ZShapeX[angle];
-            case "RL" -> RevLShapeX[angle];
-            case "T" -> TShapeX[angle];
-            case "SQ" -> SquareShapeX[angle];
-            case "I" -> IShapeX[angle];
-            default -> LShapeX[angle];
-        };
+        return new int[0];
     }
 
     public int[] getYCoordinates() {
-        return switch (shape) {
-            case "L" -> LShapeY[angle];
-            case "S" -> SShapeY[angle];
-            case "Z" -> ZShapeY[angle];
-            case "RL" -> RevLShapeY[angle];
-            case "T" -> TShapeY[angle];
-            case "SQ" -> SquareShapeY[angle];
-            case "I" -> IShapeY[angle];
-            default -> LShapeY[angle];
-        };
+        Configs config = Configs.getInstance();
+        for (Sshape shape:config.getShapes()) {
+            if (Objects.equals(shape.key, shapeKey)) {
+                return shape.CoordinationY[angle];
+            }
+        }
+        logger.error("Shape not found");
+        return new int[0];
     }
 
 

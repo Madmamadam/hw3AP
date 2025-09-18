@@ -1,0 +1,65 @@
+{
+  "shapes" : [ {
+    "key" : "L",
+    "CoordinationX" : [ [ 1, 0, 0, 0 ], [ 0, 1, 2, 2 ], [ 1, 1, 1, 0 ], [ 0, 0, 1, 2 ] ],
+    "CoordinationY" : [ [ 2, 2, 1, 0 ], [ 1, 1, 1, 0 ], [ 2, 1, 0, 0 ], [ 1, 0, 0, 0 ] ]
+  }, {
+    "key" : "S",
+    "CoordinationX" : [ [ 0, 1, 1, 2 ], [ 1, 1, 0, 0 ], [ 0, 1, 1, 2 ], [ 1, 1, 0, 0 ] ],
+    "CoordinationY" : [ [ 1, 1, 0, 0 ], [ 2, 1, 1, 0 ], [ 1, 1, 0, 0 ], [ 2, 1, 1, 0 ] ]
+  }, {
+    "key" : "Z",
+    "CoordinationX" : [ [ 2, 1, 1, 0 ], [ 1, 1, 0, 0 ], [ 2, 1, 1, 0 ], [ 1, 1, 0, 0 ] ],
+    "CoordinationY" : [ [ 1, 1, 0, 0 ], [ 0, 1, 1, 2 ], [ 1, 1, 0, 0 ], [ 0, 1, 1, 2 ] ]
+  }, {
+    "key" : "RL",
+    "CoordinationX" : [ [ 0, 1, 1, 1 ], [ 2, 2, 1, 0 ], [ 0, 0, 0, 1 ], [ 2, 1, 0, 0 ] ],
+    "CoordinationY" : [ [ 2, 2, 1, 0 ], [ 1, 0, 0, 0 ], [ 2, 1, 0, 0 ], [ 1, 1, 1, 0 ] ]
+  }, {
+    "key" : "T",
+    "CoordinationX" : [ [ 1, 2, 1, 0 ], [ 0, 0, 0, 1 ], [ 2, 1, 0, 1 ], [ 1, 1, 1, 0 ] ],
+    "CoordinationY" : [ [ 1, 0, 0, 0 ], [ 2, 1, 0, 1 ], [ 1, 1, 1, 0 ], [ 2, 1, 0, 1 ] ]
+  }, {
+    "key" : "SQ",
+    "CoordinationX" : [ [ 1, 0, 1, 0 ], [ 1, 0, 1, 0 ], [ 1, 0, 1, 0 ], [ 1, 0, 1, 0 ] ],
+    "CoordinationY" : [ [ 1, 1, 0, 0 ], [ 1, 1, 0, 0 ], [ 1, 1, 0, 0 ], [ 1, 1, 0, 0 ] ]
+  }, {
+    "key" : "I",
+    "CoordinationX" : [ [ 0, 0, 0, 0 ], [ 0, 1, 2, 3 ], [ 0, 0, 0, 0 ], [ 0, 1, 2, 3 ] ],
+    "CoordinationY" : [ [ 3, 2, 1, 0 ], [ 0, 0, 0, 0 ], [ 3, 2, 1, 0 ], [ 0, 0, 0, 0 ] ]
+  } ],
+  "allow_rotation" : false,
+  "resolutionIndex" : 0,
+  "resolutionPairs" : [ {
+    "first" : 210,
+    "second" : 400,
+    "name" : "210X400"
+  }, {
+    "first" : 420,
+    "second" : 800,
+    "name" : "420X800"
+  }, {
+    "first" : 630,
+    "second" : 1200,
+    "name" : "630X1200"
+  } ],
+  "gameDimensionIndex" : 0,
+  "gameDimensionPairs" : [ {
+    "first" : 4,
+    "second" : 20,
+    "name" : "4X20"
+  }, {
+    "first" : 10,
+    "second" : 20,
+    "name" : "10X20"
+  }, {
+    "first" : 20,
+    "second" : 30,
+    "name" : "20X30"
+  }, {
+    "first" : 40,
+    "second" : 40,
+    "name" : "40X40"
+  } ],
+  "speed" : null
+}

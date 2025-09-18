@@ -23,6 +23,10 @@ public class Configs {
         return instance;
     }
 
+    public void setInstance(Configs configs){
+        instance = configs;
+    }
+
     public void runHardCode(){
         allow_rotation =false;
         resolutionIndex=0;
@@ -117,7 +121,4 @@ public class Configs {
         this.speed = speed;
     }
 
-    public static void setInstance(Configs instance) {
-        Configs.instance = instance;
-    }
 }

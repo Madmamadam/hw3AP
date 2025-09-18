@@ -5,6 +5,8 @@ public class Pairss {
     private int second;
     private String name;
 
+    public Pairss(){}
+
     public Pairss(int first, int second) {
         this.first = first;
         this.second = second;
