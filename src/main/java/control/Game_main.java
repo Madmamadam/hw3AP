@@ -1,18 +1,19 @@
 package control;
 
 import model.Configs;
-import view.MainMenu;
+import view.MainMenu_view;
 import view.MessyTetris;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 
+import static view.MessyTetris.logger;
+
 
 public class Game_main {
-    public static MainMenu mainmenu = new MainMenu();
+    public static MainMenu_view mainmenu = new MainMenu_view();
     public static MessyTetris tetris_connectedToKeyboard;
 
     public static void main(String[] args) {
@@ -28,12 +29,18 @@ public class Game_main {
 
 
         ObjectMapper mapper = new ObjectMapper();
+// Corrected Code
         try (InputStream inputStream = Configs.class.getClassLoader().getResourceAsStream("config.json")) {
             if (inputStream == null) {
                 System.err.println("Cannot find resource '" + "config.json" + "'");
                 return;
             }
+            // Read the stream ONCE and store the result in the 'configs' object
             Configs configs = mapper.readValue(inputStream, Configs.class);
+
+            // Use the created 'configs' object for logging
+            logger.info("config: {}", configs);
+            Configs.setInstance(configs);
 
         } catch (IOException e) {
             e.printStackTrace();

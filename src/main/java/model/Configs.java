@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import static view.MessyTetris.logger;
+
 public class Configs {
     private ArrayList<Sshape> shapes = new ArrayList<>();
     private boolean allow_rotation;
@@ -18,12 +20,12 @@ public class Configs {
     private static Configs instance;
     public static Configs getInstance(){
         if(instance==null){
-            instance = new Configs();
+            logger.error("configs not initialized");
         }
         return instance;
     }
 
-    public void setInstance(Configs configs){
+    public static void setInstance(Configs configs){
         instance = configs;
     }
 

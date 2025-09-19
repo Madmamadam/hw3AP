@@ -37,6 +37,8 @@ public class MessyTetris extends JFrame {
 
     public MessyTetris() {
         Thread.setDefaultUncaughtExceptionHandler((thread, throwable) -> {
+            logger.error("error: ", throwable);
+            logger.error("coordinate Checking");
             int[] xs = getXCoordinates();
             int[] ys = getYCoordinates();
             for (int i = 0; i < 4; i++) {
@@ -209,7 +211,7 @@ public class MessyTetris extends JFrame {
                 return shape.CoordinationX[angle];
             }
         }
-        logger.error("Shape not found");
+        logger.error("Shape not found   key:"+shapeKey);
 
         return new int[0];
     }
@@ -221,7 +223,7 @@ public class MessyTetris extends JFrame {
                 return shape.CoordinationY[angle];
             }
         }
-        logger.error("Shape not found");
+        logger.error("Shape not found   key:"+shapeKey);
         return new int[0];
     }
 

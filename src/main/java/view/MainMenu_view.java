@@ -7,10 +7,8 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-import static control.Menu_controller.setting_button_clicked;
-
-public class MainMenu extends JFrame {
-    public MainMenu() {
+public class MainMenu_view extends JFrame {
+    public MainMenu_view() {
         setTitle("Main Menu");
         setSize(400, 300);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -97,6 +95,6 @@ public class MainMenu extends JFrame {
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new MainMenu().setVisible(true));
+        SwingUtilities.invokeLater(() -> new MainMenu_view().setVisible(true));
     }
 }
