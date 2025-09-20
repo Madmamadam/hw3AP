@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import static view.MessyTetris.logger;
+import static model.MessyTetris_model.logger;
 
 public class Configs {
     private ArrayList<Sshape> shapes = new ArrayList<>();

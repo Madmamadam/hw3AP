@@ -3,7 +3,7 @@ package control;
 
 import model.SwitchButton;
 import view.GlobalKeyboardActivator;
-import view.MessyTetris;
+import model.MessyTetris_model;
 
 import static control.Game_main.mainmenu;
 import static control.Game_main.tetris_connectedToKeyboard;
@@ -14,9 +14,9 @@ public class Menu_controller {
     }
     static public void newGameButton_button_clicked(){
         mainmenu.setVisible(false);
-        MessyTetris messyTetris = new MessyTetris();
+        MessyTetris_model messyTetrisModel = new MessyTetris_model();
         GlobalKeyboardActivator.activate();
-        tetris_connectedToKeyboard=messyTetris;
+        tetris_connectedToKeyboard= messyTetrisModel;
 
     }
 

@@ -2,19 +2,19 @@ package control;
 
 import model.Configs;
 import view.MainMenu_view;
-import view.MessyTetris;
+import model.MessyTetris_model;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 
 import java.io.IOException;
 import java.io.InputStream;
 
-import static view.MessyTetris.logger;
+import static model.MessyTetris_model.logger;
 
 
 public class Game_main {
     public static MainMenu_view mainmenu = new MainMenu_view();
-    public static MessyTetris tetris_connectedToKeyboard;
+    public static MessyTetris_model tetris_connectedToKeyboard;
 
     public static void main(String[] args) {
         start_the_game();

@@ -1,7 +1,7 @@
 package control;
 
 import static control.Game_main.tetris_connectedToKeyboard;
-import static view.MessyTetris.logger;
+import static model.MessyTetris_model.logger;
 
 public class Keyboard_controller {
 
