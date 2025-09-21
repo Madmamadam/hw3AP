@@ -1,19 +1,17 @@
 package model;
 
-import control.MainObject_controller;
+import control.MainObjectMovement;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import javax.swing.*;
-import javax.swing.border.TitledBorder;
-import java.awt.*;
 import java.util.Objects;
 import java.util.Random;
 
 
 
 public class MessyTetris_model extends JFrame {
-    MainObject_controller mainObject_Controller = new MainObject_controller(this);
+    MainObjectMovement mainObject_Controller = new MainObjectMovement(this);
     public static final Logger logger = LogManager.getLogger(MessyTetris_model.class);
 
     public boolean[][] boardCells = new boolean[20][10];
@@ -29,11 +27,8 @@ public class MessyTetris_model extends JFrame {
 
 
 
-    JLabel labelScore;
-    JButton startButton;
-    JButton pauseButton;
-    GamePanel gamePanel;
-    JPanel sidePanel;
+
+
 
 
     void startGame() {
@@ -76,12 +71,6 @@ public class MessyTetris_model extends JFrame {
         }
         return false;
     }
-
-
-
-
-
-
 
     public void clearFullLines() {
         int linesCleared = 0;
@@ -141,44 +130,4 @@ public class MessyTetris_model extends JFrame {
         return new int[0];
     }
 
-
-
-    class GamePanel extends JPanel {
-        public void paintComponent(Graphics g) {
-            gamePanel.setFocusable(true);
-            gamePanel.requestFocusInWindow();
-            super.paintComponent(g);
-            g.setColor(Color.BLUE);
-            for (int i = 0; i <= 10; i++) {
-                g.drawLine(i * 20, 0, i * 20, 400);
-            }
-            for (int i = 0; i <=  20; i++) {
-                g.drawLine(0, i * 20, 200, i * 20);
-            }
-            if (newShapeGenerated) {
-                int[] xs = getXCoordinates();
-                int[] ys = getYCoordinates();
-                g.setColor(Color.MAGENTA);
-                for (int i = 0; i < 4; i++) {
-                    int x = (shapePosition[0] + xs[i]) * 20;
-                    int y = (shapePosition[1] + ys[i]) * 20;
-                    g.fill3DRect(x, y, 19, 19, true);
-                }
-            }
-            g.setColor(Color.GREEN);
-            for (int i = 0; i <  20; i++) {
-                for (int j = 0; j < 10; j++) {
-                    if (boardCells[i][j]) {
-                        g.fill3DRect(j * 20, i * 20, 19, 19, true);
-                    }
-                }
-            }
-            if (gameOver()) {
-                timer.stop();
-                g.setColor(Color.MAGENTA);
-                g.setFont(new Font("Arial", Font.BOLD, 20));
-                g.drawString("GAME OVER", 30, 200);
-            }
-        }
-    }
 }

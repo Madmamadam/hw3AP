@@ -9,7 +9,7 @@ import java.awt.*;
 import static model.MessyTetris_model.logger;
 
 public class MessyTetris_casualView extends JFrame implements Observerr {
-    MessyTetris_model messyTetris_model;
+    MessyTetris_model model;
 
     JLabel labelScore;
     JButton startButton;
@@ -17,15 +17,16 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
     GamePanel gamePanel;
     JPanel sidePanel;
 
+
     public MessyTetris_casualView() {
         Thread.setDefaultUncaughtExceptionHandler((thread, throwable) -> {
             logger.error("error: ", throwable);
             logger.error("coordinate Checking");
-            int[] xs = getXCoordinates();
-            int[] ys = getYCoordinates();
+            int[] xs = model.getXCoordinates();
+            int[] ys = model.getYCoordinates();
             for (int i = 0; i < 4; i++) {
-                int x = shapePosition[0] + xs[i];
-                int y = shapePosition[1] + ys[i];
+                int x = model.shapePosition[0] + xs[i];
+                int y = model.shapePosition[1] + ys[i];
                 logger.error("x:" + x +" y:"+ y);
             }
         });
@@ -72,6 +73,7 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
         sidePanel.add(pauseButton);
 
         startButton.addActionListener(e -> {
+
             if (!started) {
                 startGame();
                 startButton.setText("Reset");
@@ -83,6 +85,7 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
             }
         });
         pauseButton.addActionListener(e -> {
+
 
             if (started && !gameOver()) {
                 if (!paused) {
@@ -105,9 +108,48 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
         setVisible(true);
     }
 
-}
+
     @Override
     public void model_edited_notification() {
 
     }
+    class GamePanel extends JPanel {
+        public void paintComponent(Graphics g) {
+            gamePanel.setFocusable(true);
+            gamePanel.requestFocusInWindow();
+            super.paintComponent(g);
+            g.setColor(Color.BLUE);
+            for (int i = 0; i <= 10; i++) {
+                g.drawLine(i * 20, 0, i * 20, 400);
+            }
+            for (int i = 0; i <=  20; i++) {
+                g.drawLine(0, i * 20, 200, i * 20);
+            }
+            if (newShapeGenerated) {
+                int[] xs = getXCoordinates();
+                int[] ys = getYCoordinates();
+                g.setColor(Color.MAGENTA);
+                for (int i = 0; i < 4; i++) {
+                    int x = (shapePosition[0] + xs[i]) * 20;
+                    int y = (shapePosition[1] + ys[i]) * 20;
+                    g.fill3DRect(x, y, 19, 19, true);
+                }
+            }
+            g.setColor(Color.GREEN);
+            for (int i = 0; i <  20; i++) {
+                for (int j = 0; j < 10; j++) {
+                    if (boardCells[i][j]) {
+                        g.fill3DRect(j * 20, i * 20, 19, 19, true);
+                    }
+                }
+            }
+            if (gameOver()) {
+                timer.stop();
+                g.setColor(Color.MAGENTA);
+                g.setFont(new Font("Arial", Font.BOLD, 20));
+                g.drawString("GAME OVER", 30, 200);
+            }
+        }
+    }
 }
+

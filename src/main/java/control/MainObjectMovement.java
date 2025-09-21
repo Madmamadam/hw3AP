@@ -9,9 +9,9 @@ import static control.ArrayMethods.getMax;
 import static control.ArrayMethods.getMin;
 import static model.MessyTetris_model.logger;
 
-public class MainObject_controller {
+public class MainObjectMovement {
     MessyTetris_model messyTetrisModel;
-    public MainObject_controller(MessyTetris_model messyTetrisModel) {
+    public MainObjectMovement(MessyTetris_model messyTetrisModel) {
         this.messyTetrisModel = messyTetrisModel;
     }
     public void moveRight() {
