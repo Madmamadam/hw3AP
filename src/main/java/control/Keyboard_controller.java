@@ -8,23 +8,19 @@ public class Keyboard_controller {
     public static void Vk_UPClicked() {
         //manage what happen
         logger.trace("Vk_UPClicked");
-        MainObjectMovement mainObject_controller =new MainObjectMovement(tetris_connectedToKeyboard);
-        mainObject_controller.rotate();
+        tetris_connectedToKeyboard.mainObject_Controller.rotate();
 
     }
 
     public static void VK_DOWNClicked() {
-        MainObjectMovement mainObject_controller =new MainObjectMovement(tetris_connectedToKeyboard);
-        mainObject_controller.dropShape();
+        tetris_connectedToKeyboard.mainObject_Controller.dropShape();
     }
 
     public static void VK_RIGHTClicked() {
-        MainObjectMovement mainObject_controller =new MainObjectMovement(tetris_connectedToKeyboard);
-        mainObject_controller.moveRight();
+        tetris_connectedToKeyboard.mainObject_Controller.moveRight();
     }
 
     public static void VK_LEFTClicked() {
-        MainObjectMovement mainObject_controller =new MainObjectMovement(tetris_connectedToKeyboard);
-        mainObject_controller.moveLeft();
+        tetris_connectedToKeyboard.mainObject_Controller.moveLeft();
     }
 }
