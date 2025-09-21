@@ -1,8 +1,8 @@
 package model;
 
 public class Pairss {
-    private int first;
-    private int second;
+    public int first;
+    public int second;
     private String name;
 
     public Pairss(){}

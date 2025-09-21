@@ -1,6 +1,7 @@
 package view;
 
 import control.MessyTetrisMenu_controller;
+import model.Configs;
 import model.MessyTetris_model;
 
 import javax.swing.*;
@@ -21,10 +22,13 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
     JLabel labelScoreUpdateLocal;
     int horizontalCells;
     int verticalCells;
+    int windowWidth;
+    int windowHeight;
 
 
 
     public MessyTetris_casualView(MessyTetris_model model) {
+        Configs configs = Configs.getInstance();
         this.model = model;
         Thread.setDefaultUncaughtExceptionHandler((thread, throwable) -> {
             logger.error("error: ", throwable);
@@ -45,7 +49,11 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
         horizontalCells=model.boardCells.length;
         verticalCells=model.boardCells[0].length;
 
-        setSize(430, 450);
+        //for abbreviation
+        windowWidth=configs.getResolutionPairs().get(configs.getResolutionIndex()).first;
+        windowHeight=configs.getResolutionPairs().get(configs.getResolutionIndex()).second;
+
+        setSize(windowWidth, windowHeight);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(null);
         setResizable(false);
@@ -59,7 +67,7 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
         sidePanel.setVisible(true);
         sidePanel.setLayout(null);
         sidePanel.setBackground(new Color(0, 0, 50));
-        sidePanel.setBounds(230, 10, 180, 400);
+        sidePanel.setBounds(gamePanel.getX()+gamePanel.getWidth(), 10, 180, 400);
         sidePanel.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createLineBorder(Color.WHITE),
                 "", TitledBorder.CENTER, TitledBorder.TOP,
@@ -112,7 +120,7 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
         public void paintComponent(Graphics g) {
             //for abbreviation
             int eachCellLength = 20;
-            logger.info("paintComponent");
+            logger.info("paintComponentCatch");
             gamePanel.setFocusable(true);
             gamePanel.requestFocusInWindow();
             super.paintComponent(g);

@@ -31,11 +31,11 @@ public class MainMenu_controller {
         else {
             switchButton.safeSetOptionIndex(switchButton.getOptionIndex() - 1);
         }
-        config.setGameDimensionIndex(switchButton.getOptionIndex());
+        config.setIndexes(switchButton.getTargetValue(),switchButton.getOptionIndex());
     }
 
-    public static void setting_closbeutton_clicked() {
-        logger.info("Setting closebutton clicked catch");
+    public static void setting_closeButton_clicked() {
+        logger.info("Setting closeButton clicked catch");
         ConfigFile.save();
 
     }

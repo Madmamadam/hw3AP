@@ -1,8 +1,8 @@
 package model;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import static model.MessyTetris_model.logger;
 
@@ -28,6 +28,7 @@ public class Configs {
     public static void setInstance(Configs configs){
         instance = configs;
     }
+
 
 //    public void runHardCode(){
 //        allow_rotation =false;
@@ -67,6 +68,39 @@ public class Configs {
     //getter and setter
 
 
+    public static int getIndex(String targetValue) {
+        if(targetValue=="resolutionIndex"){
+            return instance.resolutionIndex;
+        }
+        else if(targetValue=="gameDimensionIndex"){
+            return instance.gameDimensionIndex;
+        }
+        else {
+            logger.error("target value is not valid");
+            throw new IllegalArgumentException("target value is not valid");
+        }
+
+    }
+//    public static Pairss getPairss(String targetValue) {
+//
+//    }
+
+    public void setIndexes(String targetValue , int appliedIndex){
+        if(targetValue == "resolutionIndex"){
+            setSafeResolutionIndex(appliedIndex);
+        }
+        else if(targetValue == "gameDimensionIndex"){
+            setSafeGameDimensionIndex(appliedIndex);
+        }
+        else {
+            logger.error("targetValue is not set correctly (your key:-"+targetValue+"-)");
+            throw new IllegalArgumentException("targetValue is not set correctly");
+        }
+    }
+
+
+
+
     public ArrayList<Sshape> getShapes() {
         return shapes;
     }
@@ -87,8 +121,17 @@ public class Configs {
         return resolutionIndex;
     }
 
-    public void setResolutionIndex(int resolutionIndex) {
+    public void setSafeResolutionIndex(int resolutionIndex) {
+        if(resolutionIndex < 0){
+            resolutionIndex = 0;
+            logger.error("resolutionIndex out of bounds");
+        }
+        if(resolutionIndex >= resolutionPairs.size()){
+            resolutionIndex = resolutionPairs.size()-1;
+            logger.error("resolutionIndex out of bounds");
+        }
         this.resolutionIndex = resolutionIndex;
+
     }
 
     public ArrayList<Pairss> getResolutionPairs() {
@@ -103,7 +146,15 @@ public class Configs {
         return gameDimensionIndex;
     }
 
-    public void setGameDimensionIndex(int gameDimensionIndex) {
+    public void setSafeGameDimensionIndex(int gameDimensionIndex) {
+        if(gameDimensionIndex < 0){
+            gameDimensionIndex = 0;
+            logger.error("gameDimensionIndex out of bounds");
+        }
+        if(gameDimensionIndex >= gameDimensionPairs.size()){
+            gameDimensionIndex = gameDimensionPairs.size()-1;
+            logger.error("gameDimensionIndex out of bounds");
+        }
         this.gameDimensionIndex = gameDimensionIndex;
     }
 

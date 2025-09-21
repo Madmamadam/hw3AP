@@ -55,29 +55,37 @@ public class MainMenu_view extends JFrame {
         settingsDialog.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
-                MainMenu_controller.setting_closbeutton_clicked();
+                MainMenu_controller.setting_closeButton_clicked();
             }
         });
 
         JPanel settingsPanel = new JPanel();
         settingsPanel.setLayout(new GridLayout(3, 1));
 
-        // First switch:)
+        // First switch
         ArrayList<String> firstButtonOptions = new ArrayList<>();
         for (Pairss pair : configs.getGameDimensionPairs()) {
             firstButtonOptions.add(pair.getName());
         }
-
         JPanel firstSwitchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         JLabel firstLabel = new JLabel("game dimension: ");
-        SwitchButton switchbutton = new SwitchButton(firstButtonOptions);
+        SwitchButton firstswitchbutton = new SwitchButton(firstButtonOptions,"gameDimensionIndex");
         firstSwitchPanel.add(firstLabel);
-        firstSwitchPanel.add(switchbutton.getPanel());
+        firstSwitchPanel.add(firstswitchbutton.getPanel());
         settingsPanel.add(firstSwitchPanel);
 
         // Second switch: e.g., Difficulty (Easy/Medium/Hard)
-        JPanel difficultySwitch = createSwitchPanel("Difficulty", new String[]{"Easy", "Medium", "Hard"});
-        settingsPanel.add(difficultySwitch);
+
+        ArrayList<String> secondButtonOptions = new ArrayList<>();
+        for (Pairss pair : configs.getResolutionPairs()) {
+            secondButtonOptions.add(pair.getName());
+        }
+        JPanel secondSwitchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JLabel secondLabel = new JLabel("game resolution: ");
+        SwitchButton secondswitchbutton = new SwitchButton(secondButtonOptions,"resolutionIndex");
+        secondSwitchPanel.add(secondLabel);
+        secondSwitchPanel.add(secondswitchbutton.getPanel());
+        settingsPanel.add(secondSwitchPanel);
 
         // Active button: e.g., Sound (checkbox)
         JPanel soundActive = new JPanel(new FlowLayout(FlowLayout.LEFT));

@@ -17,6 +17,7 @@ public class MessyTetris_model {
     public MainObjectMovement mainObject_Controller = new MainObjectMovement();
     public static final Logger logger = LogManager.getLogger(MessyTetris_model.class);
 
+    //y=20 x=10
     public boolean[][] boardCells = new boolean[20][10];
     public int[] shapePosition = {4, 0};
     String shapeKey;

@@ -10,14 +10,17 @@ import java.util.ArrayList;
 
 public class SwitchButton extends javax.swing.JFrame {
     Configs configs = Configs.getInstance();
+    String targetValue;
     private JPanel panel;
     private JButton leftButton ;
     private JLabel  valueLabel;
     private JButton rightButton ;
     private ArrayList<String> options;
     private int optionIndex;
-    public SwitchButton(ArrayList<String> optionarr) {
-        optionIndex = configs.getGameDimensionIndex();
+    public SwitchButton(ArrayList<String> optionarr ,String targetValue) {
+        this.targetValue = targetValue;
+        optionIndex = Configs.getIndex(this.targetValue);
+//        config.get
         this.options=optionarr;
         panel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         leftButton = new JButton("<");
@@ -67,4 +70,7 @@ public class SwitchButton extends javax.swing.JFrame {
         setOptionIndex(optionIndex);
     }
 
+    public String getTargetValue() {
+        return targetValue;
+    }
 }
