@@ -29,16 +29,13 @@ public class Game_main {
 
 
         ObjectMapper mapper = new ObjectMapper();
-// Corrected Code
         try (InputStream inputStream = Configs.class.getClassLoader().getResourceAsStream("config.json")) {
             if (inputStream == null) {
                 System.err.println("Cannot find resource '" + "config.json" + "'");
                 return;
             }
-            // Read the stream ONCE and store the result in the 'configs' object
             Configs configs = mapper.readValue(inputStream, Configs.class);
 
-            // Use the created 'configs' object for logging
             logger.info("config: {}", configs);
             Configs.setInstance(configs);
 

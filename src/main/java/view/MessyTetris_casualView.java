@@ -22,7 +22,8 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
 
 
 
-    public MessyTetris_casualView() {
+    public MessyTetris_casualView(MessyTetris_model model) {
+        this.model = model;
         Thread.setDefaultUncaughtExceptionHandler((thread, throwable) -> {
             logger.error("error: ", throwable);
             logger.error("coordinate Checking");
@@ -34,6 +35,7 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
                 logger.error("x:" + x +" y:"+ y);
             }
         });
+
         //connect to controller and set model for controller
         MessyTetrisMenu_controller menuController = new MessyTetrisMenu_controller(model , this);
 
@@ -103,6 +105,7 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
 
     class GamePanel extends JPanel {
         public void paintComponent(Graphics g) {
+            logger.info("paintComponent");
             gamePanel.setFocusable(true);
             gamePanel.requestFocusInWindow();
             super.paintComponent(g);
@@ -131,11 +134,10 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
                     }
                 }
             }
-            if (model.gameOver()) {
-//                timer.stop();
-//                g.setColor(Color.MAGENTA);
-//                g.setFont(new Font("Arial", Font.BOLD, 20));
-//                g.drawString("GAME OVER", 30, 200);
+            if (model.isGameOver()) {
+                g.setColor(Color.MAGENTA);
+                g.setFont(new Font("Arial", Font.BOLD, 20));
+                g.drawString("GAME OVER", 30, 200);
             }
         }
     }

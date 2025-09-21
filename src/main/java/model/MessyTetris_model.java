@@ -27,9 +27,12 @@ public class MessyTetris_model {
     public boolean started = false;
     public int panelScore = 0;
 //    public Timer timer;
-    ArrayList<Observerr> observerrs = new ArrayList<>();
+public ArrayList<Observerr> observerrs = new ArrayList<>();
     Timer timer = new Timer(500, e -> {
         mainObject_Controller.dropShape();
+        if(isGameOver()){
+            gameOver();
+        }
         repaint_needed();
     });
 
@@ -38,7 +41,7 @@ public class MessyTetris_model {
 
 
     public MessyTetris_model() {
-
+        startGame();
     }
 
 
@@ -77,7 +80,7 @@ public class MessyTetris_model {
         newShapeGenerated = true;
     }
 
-    public boolean gameOver() {
+    public boolean isGameOver() {
         for (int j = 0; j < 10; j++) {
             if (boardCells[0][j])
                 return true;
@@ -158,6 +161,10 @@ public class MessyTetris_model {
         }
     }
 
+    public void gameOver() {
+        timer.stop();
+    }
+
     public class MainObjectMovement {
         public void moveRight() {
             int maxX = getMax(getXCoordinates());
@@ -200,7 +207,7 @@ public class MessyTetris_model {
         }
 
         public void rotate() {
-
+            logger.info("rotate");
             int oldAngle = angle;
             angle = (angle == 0 ? 3 : angle - 1);
             int[] xs = getXCoordinates();
@@ -218,6 +225,7 @@ public class MessyTetris_model {
         }
 
         public void dropShape() {
+            logger.info("drop shape");
             int maxY = getMax(getYCoordinates());
             int bottom = shapePosition[1] + maxY;
             boolean collision = false;
@@ -239,7 +247,7 @@ public class MessyTetris_model {
                 }
                 clearFullLines();
                 newShapeGenerated = false;
-                if (!gameOver()) {
+                if (!isGameOver()) {
                     generateNewShape();
                 } else {
                     timer.stop();

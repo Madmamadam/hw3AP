@@ -13,7 +13,7 @@ public class MessyTetrisMenu_controller {
     }
 
     public void pauseMenu_clicked(){
-        if (model.started && !model.gameOver()) {
+        if (model.started && !model.isGameOver()) {
             if (!model.paused) {
                 model.goToPause();
                 view.pauseButton.setText("Resume");

@@ -29,39 +29,39 @@ public class Configs {
         instance = configs;
     }
 
-    public void runHardCode(){
-        allow_rotation =false;
-        resolutionIndex=0;
-        resolutionPairs.addAll(List.of(new Pairss(210,400),new Pairss(420,800),new Pairss(630,1200)));
-        gameDimensionIndex=0;
-        gameDimensionPairs.addAll(List.of(new Pairss(4,20),new Pairss(10,20),new Pairss(20,30),new Pairss(40,40)));
-        Map<String, Integer> speed = Map.of("slow",6,"moderate",4,"fast",2);
-
-
-        int[][] LShapeX = { {1, 0, 0, 0}, {0, 1, 2, 2}, {1, 1, 1, 0}, {0, 0, 1, 2} };
-        int[][] LShapeY = { {2, 2, 1, 0}, {1, 1, 1, 0}, {2, 1, 0, 0}, {1, 0, 0, 0} };
-        int[][] SShapeX = { {0, 1, 1, 2}, {1, 1, 0, 0}, {0, 1, 1, 2}, {1, 1, 0, 0} };
-        int[][] SShapeY = { {1, 1, 0, 0}, {2, 1, 1, 0}, {1, 1, 0, 0}, {2, 1, 1, 0} };
-        int[][] ZShapeX = { {2, 1, 1, 0}, {1, 1, 0, 0}, {2, 1, 1, 0}, {1, 1, 0, 0} };
-        int[][] ZShapeY = { {1, 1, 0, 0}, {0, 1, 1, 2}, {1, 1, 0, 0}, {0, 1, 1, 2} };
-        int[][] RevLShapeX = { {0, 1, 1, 1}, {2, 2, 1, 0}, {0, 0, 0, 1}, {2, 1, 0, 0} };
-        int[][] RevLShapeY = { {2, 2, 1, 0}, {1, 0, 0, 0}, {2, 1, 0, 0}, {1, 1, 1, 0} };
-        int[][] TShapeX = { {1, 2, 1, 0}, {0, 0, 0, 1}, {2, 1, 0, 1}, {1, 1, 1, 0} };
-        int[][] TShapeY = { {1, 0, 0, 0}, {2, 1, 0, 1}, {1, 1, 1, 0}, {2, 1, 0, 1} };
-        int[][] SquareShapeX = { {1, 0, 1, 0}, {1, 0, 1, 0}, {1, 0, 1, 0}, {1, 0, 1, 0} };
-        int[][] SquareShapeY = { {1, 1, 0, 0}, {1, 1, 0, 0}, {1, 1, 0, 0}, {1, 1, 0, 0} };
-        int[][] IShapeX = { {0, 0, 0, 0}, {0, 1, 2, 3}, {0, 0, 0, 0}, {0, 1, 2, 3} };
-        int[][] IShapeY = { {3, 2, 1, 0}, {0, 0, 0, 0}, {3, 2, 1, 0}, {0, 0, 0, 0} };
-
-        shapes.addLast(new Sshape("L",LShapeX,LShapeY));
-        shapes.addLast(new Sshape("S",SShapeX,SShapeY));
-        shapes.addLast(new Sshape("Z",ZShapeX,ZShapeY));
-        shapes.addLast(new Sshape("RL",RevLShapeX,RevLShapeY));
-        shapes.addLast(new Sshape("T",TShapeX,TShapeY));
-        shapes.addLast(new Sshape("SQ",SquareShapeX,SquareShapeY));
-        shapes.addLast(new Sshape("I",IShapeX,IShapeY));
-
-    }
+//    public void runHardCode(){
+//        allow_rotation =false;
+//        resolutionIndex=0;
+//        resolutionPairs.addAll(List.of(new Pairss(210,400),new Pairss(420,800),new Pairss(630,1200)));
+//        gameDimensionIndex=0;
+//        gameDimensionPairs.addAll(List.of(new Pairss(4,20),new Pairss(10,20),new Pairss(20,30),new Pairss(40,40)));
+//        Map<String, Integer> speed = Map.of("slow",6,"moderate",4,"fast",2);
+//
+//
+//        int[][] LShapeX = { {1, 0, 0, 0}, {0, 1, 2, 2}, {1, 1, 1, 0}, {0, 0, 1, 2} };
+//        int[][] LShapeY = { {2, 2, 1, 0}, {1, 1, 1, 0}, {2, 1, 0, 0}, {1, 0, 0, 0} };
+//        int[][] SShapeX = { {0, 1, 1, 2}, {1, 1, 0, 0}, {0, 1, 1, 2}, {1, 1, 0, 0} };
+//        int[][] SShapeY = { {1, 1, 0, 0}, {2, 1, 1, 0}, {1, 1, 0, 0}, {2, 1, 1, 0} };
+//        int[][] ZShapeX = { {2, 1, 1, 0}, {1, 1, 0, 0}, {2, 1, 1, 0}, {1, 1, 0, 0} };
+//        int[][] ZShapeY = { {1, 1, 0, 0}, {0, 1, 1, 2}, {1, 1, 0, 0}, {0, 1, 1, 2} };
+//        int[][] RevLShapeX = { {0, 1, 1, 1}, {2, 2, 1, 0}, {0, 0, 0, 1}, {2, 1, 0, 0} };
+//        int[][] RevLShapeY = { {2, 2, 1, 0}, {1, 0, 0, 0}, {2, 1, 0, 0}, {1, 1, 1, 0} };
+//        int[][] TShapeX = { {1, 2, 1, 0}, {0, 0, 0, 1}, {2, 1, 0, 1}, {1, 1, 1, 0} };
+//        int[][] TShapeY = { {1, 0, 0, 0}, {2, 1, 0, 1}, {1, 1, 1, 0}, {2, 1, 0, 1} };
+//        int[][] SquareShapeX = { {1, 0, 1, 0}, {1, 0, 1, 0}, {1, 0, 1, 0}, {1, 0, 1, 0} };
+//        int[][] SquareShapeY = { {1, 1, 0, 0}, {1, 1, 0, 0}, {1, 1, 0, 0}, {1, 1, 0, 0} };
+//        int[][] IShapeX = { {0, 0, 0, 0}, {0, 1, 2, 3}, {0, 0, 0, 0}, {0, 1, 2, 3} };
+//        int[][] IShapeY = { {3, 2, 1, 0}, {0, 0, 0, 0}, {3, 2, 1, 0}, {0, 0, 0, 0} };
+//
+//        shapes.addLast(new Sshape("L",LShapeX,LShapeY));
+//        shapes.addLast(new Sshape("S",SShapeX,SShapeY));
+//        shapes.addLast(new Sshape("Z",ZShapeX,ZShapeY));
+//        shapes.addLast(new Sshape("RL",RevLShapeX,RevLShapeY));
+//        shapes.addLast(new Sshape("T",TShapeX,TShapeY));
+//        shapes.addLast(new Sshape("SQ",SquareShapeX,SquareShapeY));
+//        shapes.addLast(new Sshape("I",IShapeX,IShapeY));
+//
+//    }
 
 
     //getter and setter

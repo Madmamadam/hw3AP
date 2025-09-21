@@ -6,6 +6,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 public class MainMenu_view extends JFrame {
     public MainMenu_view() {
@@ -73,6 +75,14 @@ public class MainMenu_view extends JFrame {
 
         settingsDialog.add(settingsPanel);
         settingsDialog.setVisible(true);
+
+        // ADD THIS BLOCK TO HANDLE THE CLOSE EVENT
+        settingsDialog.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+
+            }
+        });
     }
 
     private JPanel createSwitchPanel(String labelText, String[] options) {
