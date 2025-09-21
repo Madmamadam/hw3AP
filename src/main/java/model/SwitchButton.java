@@ -6,32 +6,33 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 public class SwitchButton extends javax.swing.JFrame {
     private JPanel panel;
     private JButton leftButton ;
     private JLabel  valueLabel;
     private JButton rightButton ;
-    private String[] options;
+    private ArrayList<String> options;
     private int optionIndex;
-    public void SwitchButton(String[] optionarr) {
+    public SwitchButton(ArrayList<String> optionarr) {
         this.options=optionarr;
         panel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        JButton leftButton = new JButton("<");
-        JLabel valueLabel = new JLabel(options[0]);
-        JButton rightButton = new JButton(">");
-        int optionIndex = 0;
+        leftButton = new JButton("<");
+        valueLabel = new JLabel(options.getFirst());
+        rightButton = new JButton(">");
+        optionIndex = 0;
         panel.add(leftButton);
         panel.add(valueLabel);
         panel.add(rightButton);
-        buttonlisetner(this);
+        buttonListener(this);
     }
 
     public JPanel getPanel() {
         return panel;
     }
 
-    private void buttonlisetner(SwitchButton switchButton) {
+    private void buttonListener(SwitchButton switchButton) {
         leftButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -52,12 +53,12 @@ public class SwitchButton extends javax.swing.JFrame {
     }
     private void setOptionIndex(int optionIndex) {
         this.optionIndex = optionIndex;
-        this.valueLabel.setText(options[optionIndex]);
+        this.valueLabel.setText(options.get(optionIndex));
 
     }
     public void safeSetOptionIndex(int optionIndex) {
-        if(optionIndex>=options.length){
-            optionIndex=options.length-1;
+        if(optionIndex>=options.size()){
+            optionIndex=options.size()-1;
         }
         if(optionIndex<0){
             optionIndex=0;

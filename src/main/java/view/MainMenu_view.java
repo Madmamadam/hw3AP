@@ -1,5 +1,7 @@
 package view;
 import control.MainMenu_controller;
+import model.Configs;
+import model.Pairss;
 import model.SwitchButton;
 
 import javax.swing.*;
@@ -8,8 +10,10 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.util.ArrayList;
 
 public class MainMenu_view extends JFrame {
+    Configs configs = Configs.getInstance();
     public MainMenu_view() {
         setTitle("Main Menu");
         setSize(400, 300);
@@ -52,12 +56,14 @@ public class MainMenu_view extends JFrame {
         settingsPanel.setLayout(new GridLayout(3, 1));
 
         // First switch: e.g., Theme (Light/Dark)
-        JPanel themeSwitch = createSwitchPanel("Theme", new String[]{"Light", "Dark"});
-        
-        SwitchButton switchbutton = new SwitchButton();
-        switchbutton.getPanel();
+        ArrayList<String> firstButtonOptions = new ArrayList<>();
+        for (Pairss pair : configs.getGameDimensionPairs()) {
+            firstButtonOptions.add(pair.getName());
+        }
 
-        settingsPanel.add(themeSwitch);
+
+        SwitchButton switchbutton = new SwitchButton(firstButtonOptions);
+        settingsPanel.add(switchbutton.getPanel());
 
         // Second switch: e.g., Difficulty (Easy/Medium/Hard)
         JPanel difficultySwitch = createSwitchPanel("Difficulty", new String[]{"Easy", "Medium", "Hard"});
@@ -80,14 +86,13 @@ public class MainMenu_view extends JFrame {
         settingsDialog.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
-
+                MainMenu_controller.setting_closbeutton_clicked();
             }
         });
     }
 
     private JPanel createSwitchPanel(String labelText, String[] options) {
         JPanel switchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-
         JPanel switchbutton = new JPanel(new FlowLayout(FlowLayout.LEFT));
         JLabel label = new JLabel(labelText);
         JButton leftButton = new JButton("<");
@@ -104,7 +109,7 @@ public class MainMenu_view extends JFrame {
         return switchPanel;
     }
 
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new MainMenu_view().setVisible(true));
-    }
+//    public static void main(String[] args) {
+//        SwingUtilities.invokeLater(() -> new MainMenu_view().setVisible(true));
+//    }
 }

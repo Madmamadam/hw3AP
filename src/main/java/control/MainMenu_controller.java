@@ -16,9 +16,9 @@ public class MainMenu_controller {
 
     }
 
-    public static void switchleftButton_clicked() {
-
-    }
+//    public static void switchleftButton_clicked() {
+//
+//    }
 
     public static void switchButtonClicked(SwitchButton switchButton, boolean isRightButton) {
         if (isRightButton) {
@@ -27,5 +27,9 @@ public class MainMenu_controller {
         else {
             switchButton.safeSetOptionIndex(switchButton.getOptionIndex() - 1);
         }
+    }
+
+    public static void setting_closbeutton_clicked() {
+
     }
 }
