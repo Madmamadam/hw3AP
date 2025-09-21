@@ -9,6 +9,7 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 public class SwitchButton extends javax.swing.JFrame {
+    Configs configs = Configs.getInstance();
     private JPanel panel;
     private JButton leftButton ;
     private JLabel  valueLabel;
@@ -16,12 +17,12 @@ public class SwitchButton extends javax.swing.JFrame {
     private ArrayList<String> options;
     private int optionIndex;
     public SwitchButton(ArrayList<String> optionarr) {
+        optionIndex = configs.getGameDimensionIndex();
         this.options=optionarr;
         panel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         leftButton = new JButton("<");
-        valueLabel = new JLabel(options.getFirst());
+        valueLabel = new JLabel(options.get(optionIndex));
         rightButton = new JButton(">");
-        optionIndex = 0;
         panel.add(leftButton);
         panel.add(valueLabel);
         panel.add(rightButton);

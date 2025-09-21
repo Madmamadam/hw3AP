@@ -19,6 +19,8 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
     GamePanel gamePanel;
     JPanel sidePanel;
     JLabel labelScoreUpdateLocal;
+    int horizontalCells;
+    int verticalCells;
 
 
 
@@ -39,6 +41,9 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
         //connect to controller and set model for controller
         MessyTetrisMenu_controller menuController = new MessyTetrisMenu_controller(model , this);
 
+
+        horizontalCells=model.boardCells.length;
+        verticalCells=model.boardCells[0].length;
 
         setSize(430, 450);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -105,32 +110,34 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
 
     class GamePanel extends JPanel {
         public void paintComponent(Graphics g) {
+            //for abbreviation
+            int eachCellLength = 20;
             logger.info("paintComponent");
             gamePanel.setFocusable(true);
             gamePanel.requestFocusInWindow();
             super.paintComponent(g);
             g.setColor(Color.BLUE);
             for (int i = 0; i <= 10; i++) {
-                g.drawLine(i * 20, 0, i * 20, 400);
+                g.drawLine(i * eachCellLength, 0, i * eachCellLength, 400);
             }
             for (int i = 0; i <=  20; i++) {
-                g.drawLine(0, i * 20, 200, i * 20);
+                g.drawLine(0, i * eachCellLength, 200, i * eachCellLength);
             }
             if (model.newShapeGenerated) {
                 int[] xs = model.getXCoordinates();
                 int[] ys = model.getYCoordinates();
                 g.setColor(Color.MAGENTA);
                 for (int i = 0; i < 4; i++) {
-                    int x = (model.shapePosition[0] + xs[i]) * 20;
-                    int y = (model.shapePosition[1] + ys[i]) * 20;
-                    g.fill3DRect(x, y, 19, 19, true);
+                    int x = (model.shapePosition[0] + xs[i]) * eachCellLength;
+                    int y = (model.shapePosition[1] + ys[i]) * eachCellLength;
+                    g.fill3DRect(x, y, eachCellLength-1, eachCellLength-1, true);
                 }
             }
             g.setColor(Color.GREEN);
             for (int i = 0; i <  20; i++) {
                 for (int j = 0; j < 10; j++) {
                     if (model.boardCells[i][j]) {
-                        g.fill3DRect(j * 20, i * 20, 19, 19, true);
+                        g.fill3DRect(j * eachCellLength, i * eachCellLength, eachCellLength-1, eachCellLength-1, true);
                     }
                 }
             }

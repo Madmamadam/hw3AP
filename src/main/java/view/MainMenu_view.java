@@ -51,19 +51,29 @@ public class MainMenu_view extends JFrame {
         JDialog settingsDialog = new JDialog(this, "Settings", true);
         settingsDialog.setSize(400, 200);
         settingsDialog.setLocationRelativeTo(this);
+        // ADD THIS BLOCK TO HANDLE THE CLOSE EVENT
+        settingsDialog.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                MainMenu_controller.setting_closbeutton_clicked();
+            }
+        });
 
         JPanel settingsPanel = new JPanel();
         settingsPanel.setLayout(new GridLayout(3, 1));
 
-        // First switch: e.g., Theme (Light/Dark)
+        // First switch:)
         ArrayList<String> firstButtonOptions = new ArrayList<>();
         for (Pairss pair : configs.getGameDimensionPairs()) {
             firstButtonOptions.add(pair.getName());
         }
 
-
+        JPanel firstSwitchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JLabel firstLabel = new JLabel("game dimension: ");
         SwitchButton switchbutton = new SwitchButton(firstButtonOptions);
-        settingsPanel.add(switchbutton.getPanel());
+        firstSwitchPanel.add(firstLabel);
+        firstSwitchPanel.add(switchbutton.getPanel());
+        settingsPanel.add(firstSwitchPanel);
 
         // Second switch: e.g., Difficulty (Easy/Medium/Hard)
         JPanel difficultySwitch = createSwitchPanel("Difficulty", new String[]{"Easy", "Medium", "Hard"});
@@ -82,13 +92,7 @@ public class MainMenu_view extends JFrame {
         settingsDialog.add(settingsPanel);
         settingsDialog.setVisible(true);
 
-        // ADD THIS BLOCK TO HANDLE THE CLOSE EVENT
-        settingsDialog.addWindowListener(new WindowAdapter() {
-            @Override
-            public void windowClosing(WindowEvent e) {
-                MainMenu_controller.setting_closbeutton_clicked();
-            }
-        });
+
     }
 
     private JPanel createSwitchPanel(String labelText, String[] options) {
@@ -109,7 +113,4 @@ public class MainMenu_view extends JFrame {
         return switchPanel;
     }
 
-//    public static void main(String[] args) {
-//        SwingUtilities.invokeLater(() -> new MainMenu_view().setVisible(true));
-//    }
 }
