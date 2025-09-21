@@ -1,5 +1,6 @@
 package view;
 
+import control.MessyTetrisMenu_controller;
 import model.MessyTetris_model;
 
 import javax.swing.*;
@@ -10,12 +11,15 @@ import static model.MessyTetris_model.logger;
 
 public class MessyTetris_casualView extends JFrame implements Observerr {
     MessyTetris_model model;
+    MessyTetrisMenu_controller menuController;
 
     JLabel labelScore;
-    JButton startButton;
-    JButton pauseButton;
+    public JButton startButton;
+    public JButton pauseButton;
     GamePanel gamePanel;
     JPanel sidePanel;
+    JLabel labelScoreUpdateLocal;
+
 
 
     public MessyTetris_casualView() {
@@ -30,6 +34,10 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
                 logger.error("x:" + x +" y:"+ y);
             }
         });
+        //connect to controller and set model for controller
+        MessyTetrisMenu_controller menuController = new MessyTetrisMenu_controller(model , this);
+
+
         setSize(430, 450);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(null);
@@ -58,7 +66,7 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
         labelScore.setBounds(40, 30, 100, 24);
         sidePanel.add(labelScore);
 
-        JLabel labelScoreUpdateLocal = new JLabel("0", SwingConstants.CENTER);
+        labelScoreUpdateLocal = new JLabel("0", SwingConstants.CENTER);
         labelScoreUpdateLocal.setOpaque(true);
         labelScoreUpdateLocal.setBackground(new Color(150, 150, 255));
         labelScoreUpdateLocal.setFont(new Font("Arial", Font.BOLD, 10));
@@ -73,46 +81,26 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
         sidePanel.add(pauseButton);
 
         startButton.addActionListener(e -> {
-
-            if (!started) {
-                startGame();
-                startButton.setText("Reset");
-                started = true;
-            } else {
-                resetGame();
-                startButton.setText("Start");
-                started = false;
-            }
+            menuController.startButtonClicked();
         });
         pauseButton.addActionListener(e -> {
-
-
-            if (started && !gameOver()) {
-                if (!paused) {
-                    timer.stop();
-                    pauseButton.setText("Resume");
-                    paused = true;
-                } else {
-                    timer.start();
-                    pauseButton.setText("Pause");
-                    paused = false;
-                }
-            }
+            menuController.pauseMenu_clicked();
         });
 
-        timer = new Timer(500, e -> {
-            mainObject_Controller.dropShape();
-            labelScoreUpdateLocal.setText(String.valueOf(panelScore));
-        });
+
         gamePanel.setFocusable(true);
         setVisible(true);
+
     }
 
 
     @Override
-    public void model_edited_notification() {
-
+    public void model_edited_notification_received() {
+        labelScoreUpdateLocal.setText(String.valueOf(model.panelScore));
+        repaint();
     }
+
+
     class GamePanel extends JPanel {
         public void paintComponent(Graphics g) {
             gamePanel.setFocusable(true);
@@ -125,29 +113,29 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
             for (int i = 0; i <=  20; i++) {
                 g.drawLine(0, i * 20, 200, i * 20);
             }
-            if (newShapeGenerated) {
-                int[] xs = getXCoordinates();
-                int[] ys = getYCoordinates();
+            if (model.newShapeGenerated) {
+                int[] xs = model.getXCoordinates();
+                int[] ys = model.getYCoordinates();
                 g.setColor(Color.MAGENTA);
                 for (int i = 0; i < 4; i++) {
-                    int x = (shapePosition[0] + xs[i]) * 20;
-                    int y = (shapePosition[1] + ys[i]) * 20;
+                    int x = (model.shapePosition[0] + xs[i]) * 20;
+                    int y = (model.shapePosition[1] + ys[i]) * 20;
                     g.fill3DRect(x, y, 19, 19, true);
                 }
             }
             g.setColor(Color.GREEN);
             for (int i = 0; i <  20; i++) {
                 for (int j = 0; j < 10; j++) {
-                    if (boardCells[i][j]) {
+                    if (model.boardCells[i][j]) {
                         g.fill3DRect(j * 20, i * 20, 19, 19, true);
                     }
                 }
             }
-            if (gameOver()) {
-                timer.stop();
-                g.setColor(Color.MAGENTA);
-                g.setFont(new Font("Arial", Font.BOLD, 20));
-                g.drawString("GAME OVER", 30, 200);
+            if (model.gameOver()) {
+//                timer.stop();
+//                g.setColor(Color.MAGENTA);
+//                g.setFont(new Font("Arial", Font.BOLD, 20));
+//                g.drawString("GAME OVER", 30, 200);
             }
         }
     }

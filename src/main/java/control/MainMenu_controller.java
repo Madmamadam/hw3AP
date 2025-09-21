@@ -8,7 +8,7 @@ import model.MessyTetris_model;
 import static control.Game_main.mainmenu;
 import static control.Game_main.tetris_connectedToKeyboard;
 
-public class Menu_controller {
+public class MainMenu_controller {
     static public void setting_button_clicked(){
         Game_main.mainmenu.openSettings();
     }

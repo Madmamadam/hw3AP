@@ -2,13 +2,15 @@ package model;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import view.Observerr;
 
 import javax.swing.*;
+import java.util.ArrayList;
 import java.util.Objects;
 import java.util.Random;
 
-import static control.ArrayMethods.getMax;
-import static control.ArrayMethods.getMin;
+import static helpermethods.ArrayMethods.getMax;
+import static helpermethods.ArrayMethods.getMin;
 
 
 public class MessyTetris_model {
@@ -21,18 +23,27 @@ public class MessyTetris_model {
     public int angle;
     boolean shapeReachedBottom = false;
     public boolean newShapeGenerated = false;
-    boolean paused = false;
-    boolean started = false;
-    int panelScore = 0;
-    public Timer timer;
+    public boolean paused = false;
+    public boolean started = false;
+    public int panelScore = 0;
+//    public Timer timer;
+    ArrayList<Observerr> observerrs = new ArrayList<>();
+    Timer timer = new Timer(500, e -> {
+        mainObject_Controller.dropShape();
+        repaint_needed();
+    });
 
 
 
 
 
+    public MessyTetris_model() {
+
+    }
 
 
-    void startGame() {
+    public void startGame() {
+        started = true;
         for (int i = 0; i < 20; i++) {
             for (int j = 0; j < 10; j++) {
                 boardCells[i][j] = false;
@@ -44,7 +55,8 @@ public class MessyTetris_model {
         timer.start();
     }
 
-    void resetGame() {
+    public void resetGame() {
+        started = false;
         for (int i = 0; i < 20; i++) {
             for (int j = 0; j < 10; j++) {
                 boardCells[i][j] = false;
@@ -131,6 +143,21 @@ public class MessyTetris_model {
         return new int[0];
     }
 
+    public void goToPause() {
+        timer.stop();
+        paused = true;
+    }
+
+    public void goToContinue() {
+        timer.start();
+        paused = false;
+    }
+    public void repaint_needed(){
+        for(Observerr observerr: observerrs){
+            observerr.model_edited_notification_received();
+        }
+    }
+
     public class MainObjectMovement {
         public void moveRight() {
             int maxX = getMax(getXCoordinates());
@@ -149,7 +176,7 @@ public class MessyTetris_model {
             if (!collision && right < 10 - 1) {
                 shapePosition[0]++;
             }
-            repaint();
+            repaint_needed();
         }
 
         public void moveLeft() {
@@ -169,7 +196,7 @@ public class MessyTetris_model {
             if (!collision && left > 0) {
                 shapePosition[0]--;
             }
-            repaint();
+            repaint_needed();
         }
 
         public void rotate() {
@@ -187,7 +214,7 @@ public class MessyTetris_model {
                     break;
                 }
             }
-            repaint();
+            repaint_needed();
         }
 
         public void dropShape() {
@@ -218,13 +245,8 @@ public class MessyTetris_model {
                     timer.stop();
                 }
             }
-            repaint();
+            repaint_needed();
         }
-
-//        public void repaint(){
-//
-//        }
-
     }
 
 

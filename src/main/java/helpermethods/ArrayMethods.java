@@ -1,4 +1,4 @@
-package control;
+package helpermethods;
 
 public class ArrayMethods {
     public static int getMax(int[] arr) {

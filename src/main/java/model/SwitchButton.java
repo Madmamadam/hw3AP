@@ -1,6 +1,6 @@
 package model;
 
-import control.Menu_controller;
+import control.MainMenu_controller;
 
 import javax.swing.*;
 import java.awt.*;
@@ -35,13 +35,13 @@ public class SwitchButton extends javax.swing.JFrame {
         leftButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                Menu_controller.switchButtonClicked(switchButton,false);
+                MainMenu_controller.switchButtonClicked(switchButton,false);
             }
         });
         rightButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                Menu_controller.switchButtonClicked(switchButton,true);
+                MainMenu_controller.switchButtonClicked(switchButton,true);
             }
         });
 

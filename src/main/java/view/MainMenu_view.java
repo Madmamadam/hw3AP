@@ -1,5 +1,5 @@
 package view;
-import control.Menu_controller;
+import control.MainMenu_controller;
 import model.SwitchButton;
 
 import javax.swing.*;
@@ -21,7 +21,7 @@ public class MainMenu_view extends JFrame {
         newGameButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                Menu_controller.newGameButton_button_clicked();
+                MainMenu_controller.newGameButton_button_clicked();
             }
         });
 
@@ -30,7 +30,7 @@ public class MainMenu_view extends JFrame {
         settingsButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                Menu_controller.setting_button_clicked();
+                MainMenu_controller.setting_button_clicked();
             }
         });
 
