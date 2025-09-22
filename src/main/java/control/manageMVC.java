@@ -1,5 +1,6 @@
 package control;
 
+import model.Configs;
 import model.MessyTetris_model;
 import view.GlobalKeyboardActivator;
 import view.MessyTetris_casualView;

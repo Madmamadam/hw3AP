@@ -8,6 +8,7 @@ import javax.swing.*;
 import javax.swing.border.TitledBorder;
 import java.awt.*;
 
+import static helpermethods.ArrayMethods.getMin;
 import static model.MessyTetris_model.logger;
 
 public class MessyTetris_casualView extends JFrame implements Observerr {
@@ -124,17 +125,18 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
     class GamePanel extends JPanel {
         public void paintComponent(Graphics g) {
             //for abbreviation
-            int eachCellLength = 20;
+            int[] lenths ={windowHeight/horizontalCells+1,gamePanelWidth/verticalCells+1};
+            int eachCellLength = getMin(lenths);
             logger.info("paintComponentCatch");
             gamePanel.setFocusable(true);
             gamePanel.requestFocusInWindow();
             super.paintComponent(g);
             g.setColor(Color.BLUE);
-            for (int i = 0; i <= horizontalCells; i++) {
-                g.drawLine(i * eachCellLength, 0, i * eachCellLength, 400);
+            for (int i = 0; i <= verticalCells; i++) {
+                g.drawLine(i * eachCellLength, 0, i * eachCellLength, horizontalCells*eachCellLength);
             }
-            for (int i = 0; i <=  verticalCells; i++) {
-                g.drawLine(0, i * eachCellLength, 200, i * eachCellLength);
+            for (int i = 0; i <=  horizontalCells; i++) {
+                g.drawLine(0, i * eachCellLength, verticalCells*eachCellLength, i * eachCellLength);
             }
             if (model.newShapeGenerated) {
                 int[] xs = model.getXCoordinates();
@@ -147,8 +149,8 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
                 }
             }
             g.setColor(Color.GREEN);
-            for (int i = 0; i <  verticalCells; i++) {
-                for (int j = 0; j < horizontalCells; j++) {
+            for (int i = 0; i <  horizontalCells; i++) {
+                for (int j = 0; j < verticalCells; j++) {
                     if (model.boardCells[i][j]) {
                         g.fill3DRect(j * eachCellLength, i * eachCellLength, eachCellLength-1, eachCellLength-1, true);
                     }

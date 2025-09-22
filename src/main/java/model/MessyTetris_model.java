@@ -18,7 +18,9 @@ public class MessyTetris_model {
     public static final Logger logger = LogManager.getLogger(MessyTetris_model.class);
 
     //y=20 x=10
-    public boolean[][] boardCells = new boolean[20][10];
+    int verticalCells;
+    int horizontalCells;
+    public boolean[][] boardCells ;
     public int[] shapePosition = {4, 0};
     String shapeKey;
     public int angle;
@@ -42,14 +44,19 @@ public ArrayList<Observerr> observerrs = new ArrayList<>();
 
 
     public MessyTetris_model() {
+        Configs configs = Configs.getInstance();
+        verticalCells   =configs.getGameDimensionPairs().get(configs.getGameDimensionIndex()).first;
+        horizontalCells =configs.getGameDimensionPairs().get(configs.getGameDimensionIndex()).second;
+
+        boardCells = new boolean[horizontalCells][verticalCells];
         startGame();
     }
 
 
     public void startGame() {
         started = true;
-        for (int i = 0; i < 20; i++) {
-            for (int j = 0; j < 10; j++) {
+        for (int i = 0; i < horizontalCells; i++) {
+            for (int j = 0; j < verticalCells; j++) {
                 boardCells[i][j] = false;
             }
         }
@@ -61,8 +68,8 @@ public ArrayList<Observerr> observerrs = new ArrayList<>();
 
     public void resetGame() {
         started = false;
-        for (int i = 0; i < 20; i++) {
-            for (int j = 0; j < 10; j++) {
+        for (int i = 0; i < horizontalCells; i++) {
+            for (int j = 0; j < verticalCells; j++) {
                 boardCells[i][j] = false;
             }
         }
@@ -73,7 +80,7 @@ public ArrayList<Observerr> observerrs = new ArrayList<>();
     
     public void generateNewShape() {
         shapeReachedBottom = false;
-        shapePosition[0] = 4;
+        shapePosition[0] = (verticalCells-4)/2;
         shapePosition[1] = 0;
         angle = new Random().nextInt(4);
         String[] shapes = {"L", "S", "Z", "RL", "T", "SQ", "I"};
@@ -82,7 +89,7 @@ public ArrayList<Observerr> observerrs = new ArrayList<>();
     }
 
     public boolean isGameOver() {
-        for (int j = 0; j < 10; j++) {
+        for (int j = 0; j < verticalCells; j++) {
             if (boardCells[0][j])
                 return true;
         }
@@ -91,9 +98,9 @@ public ArrayList<Observerr> observerrs = new ArrayList<>();
 
     public void clearFullLines() {
         int linesCleared = 0;
-        for (int i =  20 - 1; i >= 0; i--) {
+        for (int i =  horizontalCells - 1; i >= 0; i--) {
             boolean full = true;
-            for (int j = 0; j < 10; j++) {
+            for (int j = 0; j < verticalCells; j++) {
                 if (!boardCells[i][j]) {
                     full = false;
                     break;
@@ -104,7 +111,7 @@ public ArrayList<Observerr> observerrs = new ArrayList<>();
                 for (int k = i; k > 0; k--) {
                     boardCells[k] = boardCells[k - 1].clone();
                 }
-                boardCells[0] = new boolean[10];
+                boardCells[0] = new boolean[verticalCells];
                 i++;
             }
         }
@@ -168,6 +175,7 @@ public ArrayList<Observerr> observerrs = new ArrayList<>();
 
     public class MainObjectMovement {
         public void moveRight() {
+            if(!isAValidTimeToMove()){return;}
             int maxX = getMax(getXCoordinates());
             int right = shapePosition[0] + maxX;
             boolean collision = false;
@@ -176,18 +184,19 @@ public ArrayList<Observerr> observerrs = new ArrayList<>();
             for (int i = 0; i < 4; i++) {
                 int x = shapePosition[0] + xs[i];
                 int y = shapePosition[1] + ys[i];
-                if (x + 1 < 10 && boardCells[y][x + 1]) {
+                if (x + 1 < verticalCells && boardCells[y][x + 1]) {
                     collision = true;
                     break;
                 }
             }
-            if (!collision && right < 10 - 1) {
+            if (!collision && right <verticalCells - 1) {
                 shapePosition[0]++;
             }
             repaint_needed();
         }
 
         public void moveLeft() {
+            if(!isAValidTimeToMove()){return;}
             int minX = getMin(getXCoordinates());
             int left = shapePosition[0] + minX;
             boolean collision = false;
@@ -208,6 +217,7 @@ public ArrayList<Observerr> observerrs = new ArrayList<>();
         }
 
         public void rotate() {
+            if(!isAValidTimeToMove()){return;}
             logger.info("rotate");
             int oldAngle = angle;
             angle = (angle == 0 ? 3 : angle - 1);
@@ -216,7 +226,7 @@ public ArrayList<Observerr> observerrs = new ArrayList<>();
             for (int i = 0; i < 4; i++) {
                 int x = shapePosition[0] + xs[i];
                 int y = shapePosition[1] + ys[i];
-                if (x < 0 || x >= 10 || (y <  20 && boardCells[y][x]) || y > 20-1 ) {
+                if (x < 0 || x >= verticalCells || (y <  horizontalCells && boardCells[y][x]) || y > horizontalCells-1 ) {
                     logger.info("cant rotate {} {}", x, y);
                     angle = oldAngle;
                     break;
@@ -226,6 +236,7 @@ public ArrayList<Observerr> observerrs = new ArrayList<>();
         }
 
         public void dropShape() {
+            if(!isAValidTimeToMove()){return;}
             logger.info("drop shape");
             int maxY = getMax(getYCoordinates());
             int bottom = shapePosition[1] + maxY;
@@ -235,12 +246,12 @@ public ArrayList<Observerr> observerrs = new ArrayList<>();
             for (int i = 0; i < 4; i++) {
                 int x = shapePosition[0] + xs[i];
                 int y = shapePosition[1] + ys[i];
-                if (y + 1 <  20 && boardCells[y + 1][x]) {
+                if (y + 1 <  horizontalCells && boardCells[y + 1][x]) {
                     collision = true;
                     break;
                 }
             }
-            if (bottom <  20 - 1 && !collision) {
+            if (bottom <  horizontalCells - 1 && !collision) {
                 shapePosition[1]++;
             } else {
                 for (int i = 0; i < 4; i++) {
@@ -256,6 +267,12 @@ public ArrayList<Observerr> observerrs = new ArrayList<>();
             }
             repaint_needed();
         }
+    }
+    private boolean isAValidTimeToMove() {
+        if (paused==false && started==true){
+            return true;
+        }
+        return false;
     }
 
 
