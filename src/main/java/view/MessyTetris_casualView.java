@@ -24,6 +24,8 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
     int verticalCells;
     int windowWidth;
     int windowHeight;
+    int sideWidth=210;
+    int gamePanelWidth;
 
 
 
@@ -53,13 +55,16 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
         windowWidth=configs.getResolutionPairs().get(configs.getResolutionIndex()).first;
         windowHeight=configs.getResolutionPairs().get(configs.getResolutionIndex()).second;
 
+
         setSize(windowWidth, windowHeight);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(null);
         setResizable(false);
 
+
         gamePanel = new GamePanel();
-        gamePanel.setBounds(10, 10, 210, 400);
+        gamePanelWidth=windowWidth-sideWidth;
+        gamePanel.setBounds(10, 10, gamePanelWidth, windowHeight);
         gamePanel.setVisible(true);
         add(gamePanel);
 
@@ -67,7 +72,7 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
         sidePanel.setVisible(true);
         sidePanel.setLayout(null);
         sidePanel.setBackground(new Color(0, 0, 50));
-        sidePanel.setBounds(gamePanel.getX()+gamePanel.getWidth(), 10, 180, 400);
+        sidePanel.setBounds(gamePanel.getX()+gamePanel.getWidth(), 10, sideWidth, windowHeight);
         sidePanel.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createLineBorder(Color.WHITE),
                 "", TitledBorder.CENTER, TitledBorder.TOP,
@@ -125,10 +130,10 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
             gamePanel.requestFocusInWindow();
             super.paintComponent(g);
             g.setColor(Color.BLUE);
-            for (int i = 0; i <= 10; i++) {
+            for (int i = 0; i <= horizontalCells; i++) {
                 g.drawLine(i * eachCellLength, 0, i * eachCellLength, 400);
             }
-            for (int i = 0; i <=  20; i++) {
+            for (int i = 0; i <=  verticalCells; i++) {
                 g.drawLine(0, i * eachCellLength, 200, i * eachCellLength);
             }
             if (model.newShapeGenerated) {
@@ -142,8 +147,8 @@ public class MessyTetris_casualView extends JFrame implements Observerr {
                 }
             }
             g.setColor(Color.GREEN);
-            for (int i = 0; i <  20; i++) {
-                for (int j = 0; j < 10; j++) {
+            for (int i = 0; i <  verticalCells; i++) {
+                for (int j = 0; j < horizontalCells; j++) {
                     if (model.boardCells[i][j]) {
                         g.fill3DRect(j * eachCellLength, i * eachCellLength, eachCellLength-1, eachCellLength-1, true);
                     }
